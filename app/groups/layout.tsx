@@ -4,6 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function GroupsLayout({ children }: { children: React.ReactNode }) {
+  // Groups/Events tab bar retired — /groups now redirects to /groups/events,
+  // so there is only one page under this layout. Kept for reference below.
+  return <>{children}</>;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+function GroupsLayoutWithTabs({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isEvents = pathname?.startsWith("/groups/events") ?? false;
 

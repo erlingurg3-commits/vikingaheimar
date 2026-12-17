@@ -48,3 +48,6 @@ lh-*.json
 .lighthouse/
 task.md
 /this
+
+# raw experience photos — only the optimised public/experiences/*.jpg are committed
+experiences-media/

@@ -1,0 +1,7 @@
+// Generated from public/art/oak-and-nails.svg — stroke-only line art, ids stripped so the
+// hero's id-based choreography never leaks into the card drawings.
+export default function OakAndNailsArt() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320"><g stroke="#e8dcc8" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><path pathLength="1" d="M40 78 L 200 78 L 200 112 L 40 112 Z"/><path pathLength="1" d="M200 112 L 280 112 L 280 146 L 120 146 L 120 112"/><path pathLength="1" d="M58 90 L 110 90"/><path pathLength="1" d="M70 100 L 134 100"/><path pathLength="1" d="M92 96 L 104 96"/><path pathLength="1" d="M212 124 L 262 124"/><path pathLength="1" d="M186 134 L 250 134"/><path pathLength="1" d="M226 130 L 238 130"/><path pathLength="1" d="M160 78 L 160 146"/><path pathLength="1" d="M146 78 A14 14 0 0 1 174 78" stroke="#c8874a"/><path pathLength="1" d="M146 146 L 174 146 L 174 156 L 146 156 Z"/><path pathLength="1" d="M154 156 L 160 166 L 166 156"/><path pathLength="1" d="M90 208 L 130 208 L 130 214 L 90 214 Z"/><path pathLength="1" d="M110 214 L 110 264"/><path pathLength="1" d="M105 264 L 110 278 L 115 264 Z"/><path pathLength="1" d="M140 208 L 180 208 L 180 214 L 140 214 Z"/><path pathLength="1" d="M160 214 L 160 264"/><path pathLength="1" d="M155 264 L 160 278 L 165 264 Z"/><path pathLength="1" d="M190 208 L 230 208 L 230 214 L 190 214 Z"/><path pathLength="1" d="M210 214 L 210 264"/><path pathLength="1" d="M205 264 L 210 278 L 215 264 Z"/></g></svg>
+  );
+}

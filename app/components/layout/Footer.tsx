@@ -99,8 +99,8 @@ export default function Footer({ todayHoursLabel }: { todayHoursLabel: string })
                 </Link>
               </li>
               <li>
-                <Link href="/groups" style={{ color: "rgba(255,255,255,0.40)", transition: "color 250ms" }}>
-                  Groups
+                <Link href="/groups/events" style={{ color: "rgba(255,255,255,0.40)", transition: "color 250ms" }}>
+                  Groups &amp; Events
                 </Link>
               </li>
             </ul>

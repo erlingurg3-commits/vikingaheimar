@@ -2,13 +2,29 @@ import Link from "next/link";
 import { events } from "@/lib/events";
 import type { Metadata } from "next";
 import styles from "./events.module.css";
+import VenueHire from "@/app/components/events/VenueHire";
 
 export const metadata: Metadata = {
-  title: "Events | Víkingaheimar",
+  // Root layout's title template appends " | Víkingaheimar".
+  title: "Groups & Events",
   description:
-    "Special events at Víkingaheimar — gather under the Norse sky for experiences unlike any other.",
+    "Hire Víkingaheimar for dinners, receptions, launches and meetings — 140 guests seated beneath Íslendingur, eleven minutes from Keflavík Airport. 2027 prices, packages and terms.",
   alternates: { canonical: "/groups/events" },
+  openGraph: {
+    title: "Groups & Events | Víkingaheimar",
+    description:
+      "Dine beneath a Viking ship that crossed the Atlantic. Private hire for 140 guests near Keflavík Airport.",
+    url: "/groups/events",
+    images: [{ url: "/events/venue/long-table-sunset.jpeg", alt: "Candlelit tables beneath Íslendingur" }],
+  },
 };
+// Previous metadata, kept for reference:
+// export const metadata: Metadata = {
+//   title: "Events | Víkingaheimar",
+//   description:
+//     "Special events at Víkingaheimar — gather under the Norse sky for experiences unlike any other.",
+//   alternates: { canonical: "/groups/events" },
+// };
 
 export default function EventsPage() {
   return (
@@ -21,13 +37,26 @@ export default function EventsPage() {
         className={styles.bgLogo}
       />
 
-      {/* ── Hero ── */}
+      {/* ── Venue hire (hero, spaces, prices, terms) ── */}
+      <VenueHire />
+
+      {/* ── Previous hero, replaced by VenueHire ──
       <section className={styles.eventsHero}>
         <p className={styles.eyebrow}>Special Events</p>
         <h1 className={styles.headline}>
           Extraordinary moments<br />
           at <em>the edge of the world</em>
         </h1>
+      </section>
+      */}
+
+      {/* ── Upcoming events ── */}
+      <section className={styles.eventsHero} id="upcoming">
+        <p className={styles.eyebrow}>Special Events</p>
+        <h2 className={styles.headline}>
+          Extraordinary moments<br />
+          at <em>the edge of the world</em>
+        </h2>
       </section>
 
       {/* ── Events grid ── */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import GjaldskraModal from "./GjaldskraModal";
 import GjaldskraLoginModal from "./GjaldskraLoginModal";
 // Analytics (added 2026-08-25)
@@ -10,6 +11,7 @@ import { trackGjaldskraOpen } from "@/lib/analytics";
 export default function GroupsPageClient() {
   // null = closed, "login" = login prompt, "open" = rate card visible
   const [gjaldskraState, setGjaldskraState] = useState<null | "login" | "open">(null);
+  const router = useRouter();
   return (
     <main className="groups-page">
       {/* ── Decorative oversized logo ── */}
@@ -43,6 +45,7 @@ export default function GroupsPageClient() {
             Suitable for dinners, ceremonies, celebrations, corporate
             gatherings, and group visits.
           </p>
+          {/* Hall opened for hire — previous notice kept for reference:
           <div className="coming-soon-box">
             <p>
               The hall is <strong>not yet available for hire</strong>. We are
@@ -50,9 +53,22 @@ export default function GroupsPageClient() {
               to register your interest.
             </p>
           </div>
+          */}
+          <div className="coming-soon-box">
+            <p>
+              The hall is <strong>now open for hire</strong> — 140 guests
+              seated beneath Íslendingur, plus the Lögberg meeting room. See the
+              spaces, packages and 2027 prices.
+            </p>
+          </div>
 
           <button
-            onClick={() => setGjaldskraState("login")}
+            // Rate card is now public on /groups/events — login gate retired.
+            // onClick={() => setGjaldskraState("login")}
+            onClick={() => {
+              trackGjaldskraOpen();
+              router.push("/groups/events#prices");
+            }}
             className="gjaldskra-btn"
             style={{
               marginTop: "28px",
@@ -84,7 +100,8 @@ export default function GroupsPageClient() {
             <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" style={{ opacity: 0.75 }}>
               <path d="M4 1h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm0 1a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H4zm1 3h6v1H5V5zm0 3h6v1H5V8zm0 3h4v1H5v-1z"/>
             </svg>
-            Gjaldskrá
+            {/* Gjaldskrá */}
+            Spaces &amp; prices 2027
           </button>
         </div>
 

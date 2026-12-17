@@ -1,0 +1,156 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   /what-to-expect — one scene, driven entirely by scroll.
+
+   useScrollScene.ts writes --p (progress 0–1), --v (velocity px/frame, ±40),
+   --dir (sign of velocity) and --i (intro progress) onto .scene, and --draw
+   onto each row. Nothing below runs on a timer: no @keyframes, no transitions.
+   The lerp in the hook does all of the smoothing, so every declaration here is
+   an instantaneous function of the current variables.
+
+   Only transform, opacity and stroke-dashoffset are animated — all three stay
+   on the compositor.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ── the scene ─────────────────────────────────────────────────────────────
+   Mobile first: ship on top, cropped to 4:3, then the rows. */
+.scene { position: relative; background: #0d0c0a; }
+
+.scene-ship { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; display: flex; align-items: center; }
+.scene-ship-art { width: 100%; }
+
+.scene-copy { position: relative; z-index: 1; padding: 56px 24px 88px; }
+
+@media (min-width: 1024px) {
+  /* overflow-x: clip, NOT hidden — hidden would make .scene a scroll container
+     and the sticky ship would stop sticking. clip does the same visual job
+     without that side effect, and leaves the y axis alone. */
+  .scene { display: grid; grid-template-columns: 52% 48%; overflow-x: clip; overflow-y: visible; }
+
+  .scene-copy { grid-column: 1; grid-row: 1; padding: 96px clamp(32px, 4vw, 72px) 140px clamp(32px, 6vw, 104px); }
+
+  .scene-ship {
+    grid-column: 2; grid-row: 1;
+    position: sticky; top: 64px; height: calc(100vh - 64px);
+    align-self: start;          /* required, or the grid stretches it and sticky has no room */
+    aspect-ratio: auto;
+    overflow: visible;          /* lets the wave bands run left under the copy */
+    display: flex; align-items: flex-end;
+    z-index: 0;
+  }
+  /* The art box is deliberately wider than its column and hangs off to the
+     left, because the wave bands run from x -100 to 1300 in the viewBox and are
+     meant to carry under the copy. The vessel does not follow them: #ship only
+     starts at x 270 of 1200, so after this transform the stern still lands just
+     inside column 2 and the bow and sail bleed off the right of the viewport.
+     Every value is a percentage, so that clearance holds at any width.
+
+     transform-origin is left BOTTOM rather than left centre: it pins the sea to
+     the bottom edge of the sticky viewport at every window height, which is
+     where the wave bands are supposed to sit. The negative margin pulls the
+     empty bottom quarter of the viewBox below the fold. */
+  .scene-ship-art {
+    width: 160%; margin-left: -60%; margin-bottom: -13%;
+    transform-origin: left bottom; transform: translateX(8%) scale(1.35);
+
+    /* The sea is pinned to the viewport while the copy scrolls through it, so
+       at full strength the wave lines read as a strikethrough across the Norse
+       headings. Fading the left end fixes that without giving the copy column a
+       background: the sea trails off under the text instead of cutting it.
+
+       The stop positions are in the box's own (pre-transform) space. The box is
+       160% of the column and starts 60% of a column to its left, and the
+       transform is translateX(8%) scale(1.35), so the column's left edge lands
+       at 21.9% of the box — hence full strength from ~26% rightward, which is
+       everything from the copy boundary out to the bow. */
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.26) 18%, rgba(0, 0, 0, 1) 26%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.26) 18%, rgba(0, 0, 0, 1) 26%);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  }
+}
+
+/* ── hero: draw-on scrubbed by scroll ──────────────────────────────────────
+   Each group draws over its own window of --p. --i replays the same windows
+   once on mount so the ship is present before the first scroll; max() means
+   whichever is further along wins, which makes the handoff a crossfade rather
+   than a jump. Multiplying by the reciprocal avoids dividing by a var(). */
+#hero-art #waves-back,
+#hero-art #waves-mid,
+#hero-art #waves-front {                         /* sea       0.00 → 0.15 */
+  --draw: max(clamp(0, calc(var(--p, 0) * 6.6667), 1), clamp(0, calc(var(--i, 0) * 6.6667), 1));
+}
+#hero-art #hull,
+#hero-art #rudder,
+#hero-art #oars {                                /* hull      0.10 → 0.30 */
+  --draw: max(clamp(0, calc((var(--p, 0) - 0.10) * 5), 1), clamp(0, calc((var(--i, 0) - 0.10) * 5), 1));
+}
+#hero-art #mast,
+#hero-art #sail {                                /* mast/sail 0.25 → 0.45 */
+  --draw: max(clamp(0, calc((var(--p, 0) - 0.25) * 5), 1), clamp(0, calc((var(--i, 0) - 0.25) * 5), 1));
+}
+#hero-art #shields {                             /* shields   0.40 → 0.60 */
+  --draw: max(clamp(0, calc((var(--p, 0) - 0.40) * 5), 1), clamp(0, calc((var(--i, 0) - 0.40) * 5), 1));
+}
+#hero-art #spray,
+#hero-art #sky {                                 /* spray/gulls 0.55 → 0.70 */
+  --draw: max(clamp(0, calc((var(--p, 0) - 0.55) * 6.6667), 1), clamp(0, calc((var(--i, 0) - 0.55) * 6.6667), 1));
+}
+
+/* every path carries pathLength="1", so dashoffset 1 → 0 is the whole stroke */
+#hero-art path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 0)); }
+#hero-art circle { opacity: var(--draw, 0); }
+
+/* ── rough sea, read off the velocity ──────────────────────────────────────
+   Fast scrolling is a storm; stopping calms it within about a second, because
+   --v lerps back to 0. --dir is published for anything that needs the sign. */
+#hero-art #ship {
+  transform-origin: 600px 330px;
+  transform: rotate(calc(var(--v, 0) * -0.09deg)) translateY(calc(var(--v, 0) * -0.35px));
+}
+#hero-art #waves-front { transform: translateX(calc(var(--p, 0) * -160px + var(--v, 0) * 1.2px)); }
+#hero-art #waves-mid   { transform: translateX(calc(var(--p, 0) * -90px  + var(--v, 0) * 0.7px)); }
+#hero-art #waves-back  { transform: translateX(calc(var(--p, 0) * -40px  + var(--v, 0) * 0.3px)); }
+#hero-art #sail        { transform: scaleX(clamp(1, calc(1 + var(--v, 0) * 0.0008), 1.035)); transform-origin: 590px 200px; }
+#hero-art #spray       { opacity: clamp(0.15, calc(var(--v, 0) * 0.03), 1); }
+
+.scene.ready #hero-art #ship,
+.scene.ready #hero-art #sail,
+.scene.ready #hero-art #spray,
+.scene.ready #hero-art #waves-front,
+.scene.ready #hero-art #waves-mid,
+.scene.ready #hero-art #waves-back { will-change: transform, opacity; }
+
+/* ── editorial rows ────────────────────────────────────────────────────────
+   No border, no background, no padding box — a hairline and air instead. */
+.rows { list-style: none; margin: 48px 0 0; padding: 0; }
+.row { display: flow-root; padding: 36px 0; }          /* 36 + 36 = 72px across the rule */
+.row + .row { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+.row-art { float: left; width: 96px; margin: 6px 24px 10px 0; }
+/* the hero ship at 96px would be a smudge — crop it to a band so it reads as a
+   vessel on the horizon instead */
+.row-art.wide { aspect-ratio: 3 / 1; overflow: hidden; display: flex; align-items: center; }
+
+/* scrubbed the same way as the hero, from the row's own --draw */
+.row-art path { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 0)); }
+.row-art circle { opacity: var(--draw, 0); }
+.scene.ready .row-art { will-change: contents; }
+
+.row-n { display: block; font-size: 11px; letter-spacing: 0.18em; color: #d4a843; }
+.row-q { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 2.4vw, 32px); line-height: 1.2; color: #e8dcc8; margin-top: 10px; }
+.row-a { font-size: 16px; line-height: 1.8; color: rgba(255, 255, 255, 0.55); margin-top: 14px; }
+.row-link { display: inline-block; margin-top: 18px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #d4a843; text-decoration: none; }
+.row-link:hover { text-decoration: underline; }
+
+/* ── reduced motion: everything drawn, nothing moving ──────────────────────
+   The hook already pins --p/--i to 1 and --v to 0; this is the belt-and-braces
+   for the no-JS case. */
+@media (prefers-reduced-motion: reduce) {
+  #hero-art path, .row-art path { stroke-dashoffset: 0; }
+  #hero-art circle, .row-art circle { opacity: 1; }
+  #hero-art #ship, #hero-art #sail,
+  #hero-art #waves-front, #hero-art #waves-mid, #hero-art #waves-back { transform: none; }
+  #hero-art #spray { opacity: 1; }
+}
