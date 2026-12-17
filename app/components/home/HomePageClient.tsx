@@ -215,12 +215,23 @@ export default function HomePageClient({ todayHoursLabel }: { todayHoursLabel: s
           </p>
 
           {/* CTA button — hero-fade-4: 800ms delay 1000ms */}
-          <div className="hero-fade-4" style={{ marginTop: "40px" }}>
+          {/* Second CTA (blue "frost" variant) added 2026-12-17 — Groups & Events */}
+          <div
+            className="hero-fade-4"
+            style={{
+              marginTop: "40px",
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "16px",
+            }}
+          >
             <HeroButton
               href="/booking"
               label="BOOK TICKETS"
               onClick={() => trackBookTicketsClick({ source: "homepage-hero" })}
             />
+            <HeroButton href="/groups/events" label="GROUPS & EVENTS" variant="frost" />
           </div>
 
           {/* Social proof — under the hero CTA.

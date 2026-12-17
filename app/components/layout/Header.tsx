@@ -134,6 +134,40 @@ export default function Header() {
               );
             })}
 
+            {/* Groups & Events — secondary (outlined) so Book Your Raid stays the primary CTA */}
+            <Link
+              href="/groups/events"
+              aria-current={isActive("/groups/events") ? "page" : undefined}
+              className="font-text focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm"
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                padding: "6px 16px",
+                borderRadius: 2,
+                background: "transparent",
+                border: isTransparent
+                  ? "1px solid rgba(255,255,255,0.35)"
+                  : "1px solid rgba(26,26,26,0.20)",
+                color: isTransparent ? "rgba(255,255,255,0.90)" : "#1a1a1a",
+                transition: "all 400ms ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = isTransparent ? "#ffffff" : "#1a1a1a";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = isTransparent
+                  ? "rgba(255,255,255,0.35)"
+                  : "rgba(26,26,26,0.20)";
+              }}
+            >
+              Groups &amp; Events
+            </Link>
+
             {/* Book Your Raid — CTA style */}
             <Link
               href="/booking"
@@ -284,6 +318,30 @@ export default function Header() {
             }}
           >
             Book Your Raid
+          </Link>
+
+          {/* Mobile secondary CTA — Groups & Events */}
+          <Link
+            href="/groups/events"
+            onClick={closeMenu}
+            aria-current={isActive("/groups/events") ? "page" : undefined}
+            className={`mt-3 inline-flex items-center justify-center rounded-md font-text transition-all duration-500 ${
+              mobileOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+            style={{
+              transitionDelay: `${(NAV_ITEMS.length + 1) * 35}ms`,
+              fontSize: 13,
+              fontWeight: 600,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              textDecoration: "none",
+              padding: "15px 32px",
+              background: "transparent",
+              color: "#1a1a1a",
+              border: "1px solid rgba(26,26,26,0.25)",
+            }}
+          >
+            Groups &amp; Events
           </Link>
 
         </Container>
