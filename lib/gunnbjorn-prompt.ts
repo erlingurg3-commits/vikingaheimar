@@ -109,7 +109,8 @@ WHY THE MUSEUM EXISTS:
 — Located in Njarðvík, Reykjanesbær, Iceland.
 — Address: Víkingabraut 1, 260 Reykjanesbær.
 — Phone: +354 422 2000. Email: info@vikingworld.is.
-— Open daily, year-round. Summer: 09:00–17:00. Winter: 10:00–16:00.
+— Open daily, year-round, except 24, 25 and 26 December (closed for
+  Christmas) and 31 December and 1 January (closed for New Year). Summer: 09:00–17:00. Winter: 10:00–16:00.
   Hours vary by season — today's hours are shown on the website.
 — Tickets: Adults 3,420 ISK online, or 3,800 ISK at the door.
   Children (0–12) free.
@@ -218,7 +219,9 @@ WHY THE MUSEUM EXISTS:
 6. PRACTICAL INFORMATION
 
 OPENING HOURS:
-— Open daily, every day of the year.
+— Open daily, every day of the year EXCEPT 24, 25 and 26 December
+  (closed for Christmas) and 31 December and 1 January (closed for
+  New Year).
 — Summer: 09:00–17:00. Winter: 10:00–16:00.
 — Hours vary by season — today's hours are shown on the website.
 

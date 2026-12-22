@@ -732,7 +732,8 @@ export default function VikingsPageClient() {
               ...reveal(ctaVisible, 100),
             }}
           >
-            Víkingaheimar. Njarðvík, Iceland. Open year-round.
+            {/* Was: "Víkingaheimar. Njarðvík, Iceland. Open year-round." (changed 2026-12-22) */}
+            Víkingaheimar. Njarðvík, Iceland. Open year-round, except 24–26 December, 31 December and 1 January.
           </p>
 
           <div

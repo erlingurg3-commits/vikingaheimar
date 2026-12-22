@@ -8,7 +8,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SiteLayout from "./components/layout/SiteLayout";
-import { getCurrentHours, getTodayLabel } from "@/lib/hours";
+import { getCurrentHours, getTodayLabel, HOLIDAY_CLOSURES } from "@/lib/hours";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://vikingaheimar.is";
 const siteName = "Víkingaheimar";
@@ -87,6 +87,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const currentHours = getCurrentHours();
+  // Upcoming Christmas closure year (Iceland is UTC year-round). After the
+  // 26th it rolls over to next year's closure.
+  const nowUtc = new Date();
+  // Kept for reference; superseded by holidayClosureDates below.
+  // const christmasClosureYear =
+  //   nowUtc.getUTCMonth() === 11 && nowUtc.getUTCDate() > 26
+  //     ? nowUtc.getUTCFullYear() + 1
+  //     : nowUtc.getUTCFullYear();
+  const todayUtc = Date.UTC(
+    nowUtc.getUTCFullYear(),
+    nowUtc.getUTCMonth(),
+    nowUtc.getUTCDate(),
+  );
+  const holidayClosureDates = HOLIDAY_CLOSURES.map(({ month, day }) => {
+    let year = nowUtc.getUTCFullYear();
+    if (Date.UTC(year, month - 1, day) < todayUtc) year += 1;
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  }).sort();
   const museumSchema = {
     "@context": "https://schema.org",
     "@type": "Museum",
@@ -100,20 +118,40 @@ export default function RootLayout({
       addressCountry: "IS",
     },
     touristType: "Cultural tourism",
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: currentHours.open,
-      closes: currentHours.close,
-    },
+    // Now an array: regular hours + the Christmas closure (24–26 Dec),
+    // added 2026-12-22. opens = closes = "00:00" is schema.org for "closed".
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: currentHours.open,
+        closes: currentHours.close,
+      },
+      // Single Christmas entry replaced by one entry per closed day
+      // (24–26 Dec, 31 Dec, 1 Jan), each its next upcoming date.
+      // {
+      //   "@type": "OpeningHoursSpecification",
+      //   validFrom: `${christmasClosureYear}-12-24`,
+      //   validThrough: `${christmasClosureYear}-12-26`,
+      //   opens: "00:00",
+      //   closes: "00:00",
+      // },
+      ...holidayClosureDates.map((date) => ({
+        "@type": "OpeningHoursSpecification",
+        validFrom: date,
+        validThrough: date,
+        opens: "00:00",
+        closes: "00:00",
+      })),
+    ],
   };
 
   return (

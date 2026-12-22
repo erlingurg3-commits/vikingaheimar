@@ -13,6 +13,19 @@ export const WINTER_HOURS = { open: "10:00", close: "16:00" } as const;
 
 export const MUSEUM_TIME_ZONE = "Atlantic/Reykjavik";
 
+// Holiday closures, every year: 24, 25, 26 and 31 December, 1 January
+// (added 2026-12-22; 31 Dec + 1 Jan added the same day).
+export const HOLIDAY_CLOSURES = [
+  { month: 12, day: 24 },
+  { month: 12, day: 25 },
+  { month: 12, day: 26 },
+  { month: 12, day: 31 },
+  { month: 1, day: 1 },
+] as const;
+
+// export const CLOSURE_NOTE = "Closed 24–26 December";
+export const CLOSURE_NOTE = "Closed 24–26 Dec, 31 Dec and 1 Jan";
+
 export type Hours = { open: string; close: string };
 
 function getMonthDayInZone(
@@ -46,15 +59,25 @@ export function getCurrentHours(
   return isInSummer(month, day) ? { ...SUMMER_HOURS } : { ...WINTER_HOURS };
 }
 
+export function isClosedToday(
+  timeZone: string = MUSEUM_TIME_ZONE,
+): boolean {
+  const { month, day } = getMonthDayInZone(timeZone, new Date());
+  return HOLIDAY_CLOSURES.some((c) => c.month === month && c.day === day);
+}
+
 export function getTodayLabel(
   timeZone: string = MUSEUM_TIME_ZONE,
 ): string {
+  if (isClosedToday(timeZone)) return "Closed today";
   const { open, close } = getCurrentHours(timeZone);
   return `Today ${open}–${close}`;
 }
 
 export function getSeasonalLabel(): string {
-  return `Summer ${SUMMER_HOURS.open}–${SUMMER_HOURS.close} · Winter ${WINTER_HOURS.open}–${WINTER_HOURS.close}`;
+  // Previous version (before the Christmas closure note, 2026-12-22):
+  // return `Summer ${SUMMER_HOURS.open}–${SUMMER_HOURS.close} · Winter ${WINTER_HOURS.open}–${WINTER_HOURS.close}`;
+  return `Summer ${SUMMER_HOURS.open}–${SUMMER_HOURS.close} · Winter ${WINTER_HOURS.open}–${WINTER_HOURS.close} · ${CLOSURE_NOTE}`;
 }
 
 export const SEASONAL_NOTE =

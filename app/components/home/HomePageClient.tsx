@@ -211,7 +211,8 @@ export default function HomePageClient({ todayHoursLabel }: { todayHoursLabel: s
               lineHeight: 1.7,
             }}
           >
-            Iceland&apos;s authentic Viking museum — open year-round.
+            {/* Was: "Iceland's authentic Viking museum — open year-round." (changed 2026-12-22) */}
+            Iceland&apos;s authentic Viking museum — open year-round, closed only 24–26 December, 31 December and 1 January.
           </p>
 
           {/* CTA button — hero-fade-4: 800ms delay 1000ms */}
@@ -475,7 +476,8 @@ export default function HomePageClient({ todayHoursLabel }: { todayHoursLabel: s
                   marginBottom: 32,
                 }}
               >
-                Open year-round · Allow 60–90 minutes
+                {/* Was: "Open year-round · Allow 60–90 minutes" (changed 2026-12-22) */}
+                Open year-round, except 24–26 Dec, 31 Dec and 1 Jan · Allow 60–90 minutes
               </p>
               <span
                 className="font-text"

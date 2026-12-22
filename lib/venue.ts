@@ -250,8 +250,11 @@ export const practical: { label: T; value: T }[] = [
   {
     label: { en: "Hours", is: "Opnunartími" },
     value: {
-      en: "Open daily. 09:00–17:00 in summer, 10:00–16:00 in winter. Opening outside those hours for pre-booked groups is by arrangement, at no additional charge.",
-      is: "Opið alla daga. 09:00–17:00 á sumrin, 10:00–16:00 á veturna. Opnun utan þess tíma fyrir fyrirfram bókaða hópa eftir samkomulagi, án aukagjalds.",
+      // Previous text (before Christmas closure, 2026-12-22):
+      // en: "Open daily. 09:00–17:00 in summer, 10:00–16:00 in winter. Opening outside those hours for pre-booked groups is by arrangement, at no additional charge.",
+      // is: "Opið alla daga. 09:00–17:00 á sumrin, 10:00–16:00 á veturna. Opnun utan þess tíma fyrir fyrirfram bókaða hópa eftir samkomulagi, án aukagjalds.",
+      en: "Open daily, except 24–26 December, 31 December and 1 January. 09:00–17:00 in summer, 10:00–16:00 in winter. Opening outside those hours for pre-booked groups is by arrangement, at no additional charge.",
+      is: "Opið alla daga nema 24.–26. desember, 31. desember og 1. janúar. 09:00–17:00 á sumrin, 10:00–16:00 á veturna. Opnun utan þess tíma fyrir fyrirfram bókaða hópa eftir samkomulagi, án aukagjalds.",
     },
   },
 ];
